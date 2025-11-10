@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Orçamentador • Rainha do Aço</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <meta name="theme-color" content="#0b0b0d" />
+  <meta property="og:title" content="Orçamentador • Rainha do Aço" />
+  <meta property="og:description" content="Faça seu orçamento de porta de aço em menos de 1 minuto. Tecnologia alemã, Motor Titanium Force, Chapa 18, garantia real." />
+  <link rel="stylesheet" href="css/estilo.css" />
+</head>
+<body class="bg-neutral-950 text-neutral-100">
+  <header class="border-b border-neutral-800 bg-neutral-950/70 sticky top-0 z-50 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <img src="assets/logo.svg" alt="Rainha do Aço" class="w-12 h-12 object-contain select-none" />
+        <div>
+          <h1 class="text-xl font-extrabold tracking-tight">RAINHA DO AÇO</h1>
+          <p class="text-xs text-neutral-400 -mt-0.5">TECNOLOGIA ALEMÃ. PADRÃO INTERNACIONAL. O MAIS ALTO NÍVEL EM PORTAS DE AÇO.</p>
+        </div>
+      </div>
+      <div class="text-xs text-neutral-400">V1.0 • Orçamentos em até 1 minuto</div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-8">
+    <!-- Progress -->
+    <div class="mb-6">
+      <div class="flex items-center gap-2 text-xs text-neutral-400">
+        <div id="prog-1" class="px-2 py-1 rounded bg-neutral-800">1. Boas-vindas</div>
+        <div id="prog-2" class="px-2 py-1 rounded">2. Modelo</div>
+        <div id="prog-3" class="px-2 py-1 rounded">3. Medidas</div>
+        <div id="prog-4" class="px-2 py-1 rounded">4. Itens</div>
+        <div id="prog-5" class="px-2 py-1 rounded">5. Totais</div>
+      </div>
+      <div class="w-full h-1 bg-neutral-800 rounded mt-2">
+        <div id="bar" class="h-1 bg-yellow-400 rounded transition-all" style="width:20%"></div>
+      </div>
+    </div>
+
+    <!-- Step 1: Welcome -->
+    <section id="step-1" class="step active">
+      <div class="grid md:grid-cols-2 gap-6 items-center">
+        <div class="space-y-3">
+          <h2 class="text-2xl md:text-3xl font-extrabold">Olá, seja bem-vindo ao <span class="text-yellow-400">Orçamentador Oficial</span> da Rainha do Aço!</h2>
+          <p class="text-neutral-300">Aqui sua cotação fica pronta em menos de <span class="font-semibold">1 minuto</span> — rápido e fácil.</p>
+          <label class="block text-sm text-neutral-300">Seu nome</label>
+          <input id="nome" class="w-full px-4 py-3 rounded-xl bg-neutral-900 border border-neutral-800 focus:border-yellow-400 outline-none" placeholder="Digite seu nome" />
+          <button onclick="nextStep(1)" class="mt-2 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-yellow-400 text-neutral-900 font-bold hover:brightness-95">Começar »</button>
+        </div>
+        <div class="text-center py-12">
+          <h2 class="text-3xl md:text-4xl font-extrabold text-yellow-400 mb-4">💰 Sua cotação em menos de 1 minuto!</h2>
+          <p class="text-neutral-300 text-lg">Escolha o modelo, insira suas medidas e receba seu orçamento completo agora mesmo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 2: Model -->
+    <section id="step-2" class="step">
+      <h2 class="text-xl font-extrabold mb-4">2) Escolha o modelo</h2>
+      <div class="grid md:grid-cols-2 gap-4">
+        <label class="border border-neutral-800 rounded-2xl p-4 bg-neutral-900/50 flex gap-4">
+          <input type="radio" name="modelo" value="manual" class="mt-1" />
+          <div>
+            <div class="font-bold">🔹 PORTA DE AÇO MANUAL</div>
+            <div class="text-sm text-neutral-300">Sistema tradicional com abertura à mão, molas internas para suavizar o peso. Sem motor/energia.</div>
+            <div class="text-xs text-neutral-400 mt-2">Indicado para baixo movimento, garagens e depósitos.</div>
+          </div>
+        </label>
+        <label class="border border-neutral-800 rounded-2xl p-4 bg-neutral-900/50 flex gap-4">
+          <input type="radio" name="modelo" value="automatica" class="mt-1" />
+          <div>
+            <div class="font-bold">🔸 PORTA DE AÇO AUTOMÁTICA</div>
+            <div class="text-sm text-neutral-300">Abertura por controle remoto ou celular (MobGate). Motor Titanium Force, antivandalismo e segurança eletrônica.</div>
+            <div class="text-xs text-neutral-400 mt-2">Conforto, segurança e tecnologia. Opcional no-break.</div>
+          </div>
+        </label>
+      </div>
+      <div class="mt-6 flex justify-between">
+        <button onclick="prevStep(2)" class="px-4 py-2 rounded-xl border border-neutral-700">« Voltar</button>
+        <button onclick="nextStep(2)" class="px-5 py-2 rounded-xl bg-yellow-400 text-neutral-900 font-bold">Continuar »</button>
+      </div>
+    </section>
+
+    <!-- Step 3: Measurements & Quantity -->
+    <section id="step-3" class="step">
+      <h2 class="text-xl font-extrabold mb-4">3) Medidas e quantidade (até 5 portas)</h2>
+      <div class="space-y-4">
+        <div class="flex items-end gap-3">
+          <label class="text-sm">Quantidade de portas</label>
+          <input id="qtdPortas" type="number" min="1" max="5" value="1" class="w-24 px-3 py-2 rounded bg-neutral-900 border border-neutral-800">
+          <button onclick="renderPortas()" class="px-3 py-2 rounded bg-neutral-800 border border-neutral-700">Atualizar</button>
+        </div>
+        <div id="portasContainer" class="grid gap-4"></div>
+      </div>
+
+      <div class="mt-8 grid md:grid-cols-2 gap-4">
+        <div class="border border-neutral-800 rounded-2xl p-4">
+          <label class="block text-sm">Cidade da instalação</label>
+          <select id="cidade" class="mt-2 w-full px-3 py-2 rounded bg-neutral-900 border border-neutral-800">
+            <option value="metropolitana">Região Metropolitana (R$200)</option>
+            <option value="serrana">Região Serrana (R$500)</option>
+            <option value="sul">Sul (R$700)</option>
+            <option value="norte">Norte/Noroeste (R$1000)</option>
+          </select>
+          <p class="text-xs text-neutral-400 mt-2">Valor somado uma vez por orçamento (deslocamento/alimentação).</p>
+        </div>
+        <div class="border border-neutral-800 rounded-2xl p-4">
+          <label class="block text-sm">Retirada de porta usada (opcional)</label>
+          <div class="flex gap-3 mt-2">
+            <input id="retiradaQtd" type="number" min="0" value="0" class="w-24 px-3 py-2 rounded bg-neutral-900 border border-neutral-800">
+            <div class="text-sm text-neutral-300">R$150 por unidade</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 flex justify-between">
+        <button onclick="prevStep(3)" class="px-4 py-2 rounded-xl border border-neutral-700">« Voltar</button>
+        <button onclick="nextStep(3)" class="px-5 py-2 rounded-xl bg-yellow-400 text-neutral-900 font-bold">Continuar »</button>
+      </div>
+    </section>
+
+    <!-- Step 4: Items (Automatic or Manual) -->
+    <section id="step-4" class="step">
+      <div id="autoBlock" class="hidden">
+        <h2 class="text-xl font-extrabold mb-4">4) Itens — Porta Automática</h2>
+        <!-- Chapa -->
+        <div class="grid md:grid-cols-2 gap-4">
+          <label class="border border-neutral-800 rounded-2xl p-4 bg-neutral-900/50 flex gap-4">
+            <input type="radio" name="chapa" value="fechada" class="mt-1" checked />
+            <div>
+              <div class="font-bold">Chapa GL 1,20mm — Fechada</div>
+              <div class="text-sm text-neutral-300">Privacidade total, bloqueia poeira e chuva. Segurança/antivandalismo.</div>
+              <div class="text-xs mt-2">R$135,00/m²</div>
+            </div>
+          </label>
+          <label class="border border-neutral-800 rounded-2xl p-4 bg-neutral-900/50 flex gap-4">
+            <input type="radio" name="chapa" value="translucida" class="mt-1" />
+            <div>
+              <div class="font-bold">Chapa GL 1,20mm — Translúcida</div>
+              <div class="text-sm text-neutral-300">Microfuros permitem ar e luz; ideal para vitrines e comércios.</div>
+              <div class="text-xs mt-2">R$198,50/m²</div>
+            </div>
+          </label>
+        </div>
+
+        <!-- Pintura -->
+        <div class="mt-6 grid md:grid-cols-2 gap-4">
+          <label class="border border-neutral-800 rounded-2xl p-4 bg-neutral-900/50 flex gap-4">
+            <input type="radio" name="pinturaTipo" value="pb" class="mt-1" checked />
+            <div>
+              <div class="font-bold">Pintura eletrostática — Preto/Branco/Cinza</div>
+              <div class="text-sm text-neutral-300">Acabamento premium, durável, fácil limpeza.</div>
+              <div class="text-xs mt-2">(Altura com rolo + Largura com folga) × R$120,00</div>
+            </div>
+          </label>
+          <label class="border border-neutral-800 rounded-2xl p-4 bg-neutral-900/50 flex gap-4">
+            <input type="radio" name="pinturaTipo" value="cor" class="mt-1" />
+            <div>
+              <div class="font-bold">Pintura eletrostática — Outras cores</div>
+              <div class="text-sm text-neutral-300">Cartela especial com proteção UV superior.</div>
+              <div class="text-xs mt-2">(Altura com rolo + Largura com folga) × R$150,00</div>
+            </div>
+          </label>
+        </div>
+        <div class="mt-3">
+          <label class="inline-flex items-center gap-2 text-sm">
+            <input id="pinturaOpt" type="checkbox" class="rounded" /> Incluir pintura eletrostática
+          </label>
+        </div>
+
+        <!-- Opcionais -->
+        <div class="mt-6 grid md:grid-cols-2 gap-4">
+          <label class="flex items-start gap-3 border border-neutral-800 rounded-2xl p-4 bg-neutral-900/50">
+            <input class="mt-1" type="checkbox" data-opt="sensor" />
+            <div>
+              <div class="font-bold">Sensor Anti-Esmagamento — R$1.200,00</div>
+              <p class="text-sm text-neutral-300">Interrompe a porta ao detectar obstáculos, prevenindo acidentes.</p>
+            </div>
+          </label>
+          <label class="flex items-start gap-3 border border-neutral-800 rounded-2xl p-4 bg-neutral-900/50">
+            <input class="mt-1" type="checkbox" data-opt="portinhola" />
+            <div>
+              <div class="font-bold">Portinhola (1,50A × 0,70L) — R$1.500,00</div>
+              <p class="text-sm text-neutral-300">Porta embutida para passagem de pedestre, com fechadura e chave.</p>
+            </div>
+          </label>
+          <label class="flex items-start gap-3 border border-neutral-800 rounded-2xl p-4 bg-neutral-900/50">
+            <input class="mt-1" type="checkbox" data-opt="alcapao" />
+            <div>
+              <div class="font-bold">Alçapão Emergencial (50×50) — R$800,00</div>
+              <p class="text-sm text-neutral-300">Acesso rápido em emergências. Possui fechadura com chave.</p>
+            </div>
+          </label>
+          <label class="flex items-start gap-3 border border-neutral-800 rounded-2xl p-4 bg-neutral-900/50">
+            <input class="mt-1" type="checkbox" data-opt="caixaMotor" />
+            <div>
+              <div class="font-bold">Caixa Blindada Titanium (Motor) — R$800,00</div>
+              <p class="text-sm text-neutral-300">Protege motor contra chuva, poeira, umidade e impactos.</p>
+            </div>
+          </label>
+          <label class="flex items-start gap-3 border border-neutral-800 rounded-2xl p-4 bg-neutral-900/50 md:col-span-2">
+            <input class="mt-1" type="checkbox" data-opt="caixaConjunto" />
+            <div>
+              <div class="font-bold">Caixa Blindada Titanium (Motor + Eixo) — R$1.800,00</div>
+              <p class="text-sm text-neutral-300">Proteção total do conjunto com acabamento premium.</p>
+            </div>
+          </label>
+          <label class="flex items-start gap-3 border border-neutral-800 rounded-2xl p-4 bg-neutral-900/50 md:col-span-2">
+            <input class="mt-1" type="checkbox" data-opt="mobgate" />
+            <div>
+              <div class="font-bold">Central Inteligente MobGate — R$1.200,00</div>
+              <p class="text-sm text-neutral-300">Controle pelo celular, acessos, agendas, registro de entradas e função anti-esmagamento.</p>
+            </div>
+          </label>
+        </div>
+
+        <div class="mt-6 border border-neutral-800 rounded-2xl p-4 bg-neutral-900/40">
+          <h3 class="font-bold mb-2">Kit Steel Silence (obrigatório)</h3>
+          <p class="text-sm text-neutral-300">Fitas lubrificantes, borrachas de vedação e travas de lâmina para operação silenciosa e suave.</p>
+        </div>
+
+        <div class="mt-6 border border-neutral-800 rounded-2xl p-4 bg-neutral-900/40">
+          <h3 class="font-bold mb-2">Instalação</h3>
+          <p class="text-sm text-neutral-300">Portas até 6 m (largura ou altura): R$1.500/uni | acima de 6 m: R$2.250/uni</p>
+        </div>
+      </div>
+
+      <div id="manBlock" class="hidden">
+        <h2 class="text-xl font-extrabold mb-4">4) Itens — Porta Manual</h2>
+        <div class="border border-neutral-800 rounded-2xl p-4 bg-neutral-900/40 space-y-2 text-sm">
+          <p>Materiais obrigatórios com cálculo automático:</p>
+          <ul class="list-disc ml-6 space-y-1 text-neutral-300">
+            <li>Chapa 20 GL (0,95 mm) — R$120,00/m²</li>
+            <li>Tubo redondo 31,75×2 mm — R$22,00/m</li>
+            <li>Perfil dobrado (emposta) — R$33,00/m</li>
+            <li>Mola Alto Torque (tec. francesa) — R$216,00 cada <em>(2 unid. se L≤2,8m e A≤3,0m; caso contrário, 3 unid.)</em></li>
+            <li>Perfil U 32×25 — R$22,00/m</li>
+            <li>Barra chata 1/4×1/8 — R$15,00/porta</li>
+            <li>Fita de aço lateral — R$15,00/m</li>
+            <li>Rebite zincado 1/8×1/4 — R$5,00/porta</li>
+            <li>Par de travas laterais — R$130,00/porta</li>
+            <li>Instalação + montagem manual — R$1.000,00/porta</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-6 flex justify-between">
+        <button onclick="prevStep(4)" class="px-4 py-2 rounded-xl border border-neutral-700">« Voltar</button>
+        <button onclick="calcular()" class="px-5 py-2 rounded-xl bg-yellow-400 text-neutral-900 font-bold">Calcular Totais »</button>
+      </div>
+    </section>
+
+    <!-- Step 5: Totals -->
+    <section id="step-5" class="step">
+      <h2 class="text-xl font-extrabold mb-4">5) Totais e fechamento</h2>
+      <div id="resumo" class="space-y-4"></div>
+
+      <div class="mt-6 grid md:grid-cols-2 gap-4">
+        <a id="btnZap" target="_blank" class="block text-center px-5 py-3 rounded-xl bg-green-500 text-neutral-900 font-extrabold">📲 Enviar pelo WhatsApp</a>
+        <button onclick="window.print()" class="px-5 py-3 rounded-xl bg-neutral-800 border border-neutral-700 font-semibold">📄 Salvar/Imprimir PDF</button>
+      </div>
+
+      <div class="mt-4 grid md:grid-cols-2 gap-4">
+        <a href="https://wa.me/5527997818436" target="_blank" class="block text-center px-5 py-3 rounded-xl bg-neutral-900 border border-neutral-700 font-semibold">👩🏻‍💼 Falar com Especialista</a>
+        <button onclick="location.reload()" class="px-5 py-3 rounded-xl bg-yellow-400 text-neutral-900 font-extrabold">💰 Gerar novo orçamento</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- FAB WhatsApp -->
+  <a href="https://wa.me/5527997818436" target="_blank" class="fixed bottom-5 right-5 z-50 shadow-xl rounded-full px-5 py-3 bg-green-500 text-neutral-900 font-extrabold flex items-center gap-2">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="w-5 h-5"><path d="M20 2H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2Zm-8 19a8.89 8.89 0 0 1-4.54-1.25L4 22l1.3-4.78A8.89 8.89 0 0 1 3 12a9 9 0 1 1 9 9Zm0-16a7 7 0 0 0-7 7a6.89 6.89 0 0 0 1.18 3.85l.17.25l-.71 2.64l2.7-.7l.26.16A6.89 6.89 0 0 0 12 19a7 7 0 0 0 0-14Zm4.09 9.29l-.58.83a1.16 1.16 0 0 1-1.59.3l-.31-.19a7.31 7.31 0 0 1-1.61-1.18a7.69 7.69 0 0 1-1.32-1.6l-.19-.31a1.16 1.16 0 0 1 .3-1.59l.83-.58a.47.47 0 0 1 .54 0l.64.32a.46.46 0 0 1 .21.55a2.59 2.59 0 0 1-.22.46a.37.37 0 0 0 0 .38a5.72 5.72 0 0 0 2.12 2.12a.37.37 0 0 0 .38 0a2.59 2.59 0 0 1 .46-.22a.46.46 0 0 1 .55.21l.32.64a.47.47 0 0 1 0 .54Z"/></svg>
+    Falar no WhatsApp
+  </a>
+
+  <footer class="max-w-6xl mx-auto px-4 py-8 text-sm text-neutral-400">
+    <div class="grid md:grid-cols-3 gap-4">
+      <div>
+        <div class="font-semibold text-neutral-200">Rainha do Aço 👑</div>
+        <div>Perfiladeira alemã • Padrão internacional • Garantia real</div>
+      </div>
+      <div>
+        <div class="font-semibold text-neutral-200">Atendimento</div>
+        <div class="flex items-center gap-1">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="w-4 h-4 text-green-500"><path d="M20 2H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2Zm-8 19a8.89 8.89 0 0 1-4.54-1.25L4 22l1.3-4.78A8.89 8.89 0 0 1 3 12a9 9 0 1 1 9 9Zm0-16a7 7 0 0 0-7 7a6.89 6.89 0 0 0 1.18 3.85l.17.25l-.71 2.64l2.7-.7l.26.16A6.89 6.89 0 0 0 12 19a7 7 0 0 0 0-14Zm4.09 9.29l-.58.83a1.16 1.16 0 0 1-1.59.3l-.31-.19a7.31 7.31 0 0 1-1.61-1.18a7.69 7.69 0 0 1-1.32-1.6l-.19-.31a1.16 1.16 0 0 1 .3-1.59l.83-.58a.47.47 0 0 1 .54 0l.64.32a.46.46 0 0 1 .21.55a2.59 2.59 0 0 1-.22.46a.37.37 0 0 0 0 .38a5.72 5.72 0 0 0 2.12 2.12a.37.37 0 0 0 .38 0a2.59 2.59 0 0 1 .46-.22a.46.46 0 0 1 .55.21l.32.64a.47.47 0 0 1 0 .54Z"/></svg>
+          <span>WhatsApp:</span> <a class="underline" href="https://wa.me/5527997818436" target="_blank">(27) 99781-8436</a>
+        </div>
+        <div>E-mail: <a class="underline" href="mailto:comercial@rainhadoaco.com.br">comercial@rainhadoaco.com.br</a></div>
+      </div>
+      <div>
+        <div class="font-semibold text-neutral-200 mb-1">Redes</div>
+        <div class="flex items-center gap-3">
+          <a href="https://www.instagram.com/rainhadoaco_oficial" target="_blank" class="flex items-center gap-1 hover:text-yellow-400 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="w-4 h-4 text-yellow-400"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9A5.5 5.5 0 0 1 16.5 22h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2ZM12 7a5 5 0 1 0 5 5a5 5 0 0 0-5-5Zm0 8.2A3.2 3.2 0 1 1 15.2 12A3.21 3.21 0 0 1 12 15.2ZM17.8 7.2a1.2 1.2 0 1 0-1.2-1.2a1.2 1.2 0 0 0 1.2 1.2Z"/></svg>
+            <span>Instagram</span>
+          </a>
+          <a href="https://www.rainhadoaco.com.br" target="_blank" class="flex items-center gap-1 hover:text-yellow-400 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="w-4 h-4 text-yellow-400"><path d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2Zm4.83 14H7.17a8.07 8.07 0 0 1 0-8h9.66a8.07 8.07 0 0 1 0 8ZM12 4a8 8 0 0 1 7.06 4H4.94A8 8 0 0 1 12 4Zm0 16a8 8 0 0 1-7.06-4h14.12A8 8 0 0 1 12 20Z"/></svg>
+            <span>Site</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="mt-6 text-xs text-neutral-500">© Rainha do Aço — Todos os direitos reservados.</div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
